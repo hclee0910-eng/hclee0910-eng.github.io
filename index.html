@@ -398,7 +398,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 260px;
+      min-height: 270px;
       overflow: hidden;
       position: relative;
     }
@@ -493,7 +493,7 @@
     }
 
     .poster-frame {
-      max-width: 720px;
+      max-width: 780px;
       margin: 0 auto;
       border-radius: 14px;
       overflow: hidden;
@@ -537,7 +537,7 @@
 
     .modal-img {
       width: 100%;
-      max-height: 380px;
+      max-height: 400px;
       background: #f5f1ea;
       display: flex;
       align-items: center;
@@ -547,7 +547,7 @@
 
     .modal-img img {
       width: 100%;
-      max-height: 380px;
+      max-height: 400px;
       object-fit: contain;
     }
 
@@ -885,7 +885,7 @@
         grid-template-columns: 1fr;
       }
       .species-photo {
-        height: 240px;
+        height: 260px;
       }
       .community-layout {
         grid-template-columns: 1fr;
@@ -1084,7 +1084,7 @@
       </div>
     </section>
 
-    <!-- ④ [종류 및 색상] 화면 (요청하신 5종 + 전체 모프 일람표로 전면 교체) -->
+    <!-- ④ [종류 및 색상] 화면 -->
     <section id="morphs" class="page-section">
       <h2 class="section-title">모란앵무 종류 및 색상 도감</h2>
       <p class="section-desc">상단 버튼을 눌러 원하는 종만 골라보거나, 각 종과 하단 모프 표를 클릭해 크게 확인해보세요.</p>
@@ -1107,10 +1107,10 @@
         <h3>🎨 전체 모란앵무들의 모프를 모아둔 사진</h3>
         <p>비눈테종과 눈테종에서 발현되는 다채로운 모란앵무 모프(색상 변이)들을 한눈에 비교해 볼 수 있는 일람표입니다. (클릭 시 확대)</p>
         <div class="poster-frame" onclick="openPosterModal()">
-          <img src="images/all_morphs.png" alt="전체 모란앵무들의 모프를 모아둔 사진" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-          <div style="display:none; padding:48px 20px; color:var(--text-muted);">
-            🖼️ <strong>images/all_morphs.png</strong> 파일을 같은 폴더의 <code>images</code> 디렉토리에 넣어주시면 전체 모란앵무 모프 표가 표시됩니다.
-          </div>
+          <img id="allMorphsImg"
+               src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Agapornis_species.jpg/800px-Agapornis_species.jpg"
+               alt="전체 모란앵무들의 모프를 모아둔 사진"
+               onerror="this.onerror=null; this.src='images/all_morphs.png';" />
         </div>
       </div>
     </section>
@@ -1122,15 +1122,15 @@
 
       <div class="filter-bar">
         <button class="filter-btn active" onclick="filterCare('all', this)">전체보기 (9)</button>
-        <button class="filter-btn" onclick="filterCare('cage', this)">🏠 새장·장난감 </button>
-        <button class="filter-btn" onclick="filterCare('food', this)">🌾 먹이·물 관리 </button>
-        <button class="filter-btn" onclick="filterCare('health', this)">🚨 알막힘·응급 </button>
+        <button class="filter-btn" onclick="filterCare('cage', this)">🏠 새장·장난감</button>
+        <button class="filter-btn" onclick="filterCare('food', this)">🌾 먹이·물 관리</button>
+        <button class="filter-btn" onclick="filterCare('health', this)">🚨 알막힘·응급</button>
       </div>
 
       <div class="accordion" id="careAccordion">
         <div class="accordion-item open" data-cat="cage">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span><span class="q-badge"> 새장 크기</span>어떤 새장을 선택해야 하나요? (가로 비행 & 600날림장)</span>
+            <span><span class="q-badge">새장 크기</span>어떤 새장을 선택해야 하나요? (가로 비행 & 600날림장)</span>
             <span class="arrow">▼</span>
           </button>
           <div class="accordion-body">
@@ -1147,7 +1147,7 @@
 
         <div class="accordion-item" data-cat="cage">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span><span class="q-badge"> 새장 위치</span>적정 온도와 햇빛(UVB)은 어떻게 맞춰주나요?</span>
+            <span><span class="q-badge">새장 위치</span>적정 온도와 햇빛(UVB)은 어떻게 맞춰주나요?</span>
             <span class="arrow">▼</span>
           </button>
           <div class="accordion-body">
@@ -1163,7 +1163,7 @@
 
         <div class="accordion-item" data-cat="cage">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span><span class="q-badge"> 새장 관리</span>새장은 반영구적인가요? 도금 새장 vs 도색 새장</span>
+            <span><span class="q-badge">새장 관리</span>새장은 반영구적인가요? 도금 새장 vs 도색 새장</span>
             <span class="arrow">▼</span>
           </button>
           <div class="accordion-body">
@@ -1179,7 +1179,7 @@
 
         <div class="accordion-item" data-cat="cage">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span><span class="q-badge"> 탈출 방지</span>새장 문을 스스로 열고 탈출할 수도 있나요?</span>
+            <span><span class="q-badge">탈출 방지</span>새장 문을 스스로 열고 탈출할 수도 있나요?</span>
             <span class="arrow">▼</span>
           </button>
           <div class="accordion-body">
@@ -1195,7 +1195,7 @@
 
         <div class="accordion-item" data-cat="cage">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span><span class="q-badge"> 장난감</span>장난감, 횃대, 수면 포치는 어떻게 구성하나요?</span>
+            <span><span class="q-badge">장난감</span>장난감, 횃대, 수면 포치는 어떻게 구성하나요?</span>
             <span class="arrow">▼</span>
           </button>
           <div class="accordion-body">
@@ -1212,7 +1212,7 @@
 
         <div class="accordion-item" data-cat="food">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span><span class="q-badge"> 먹이(펠렛)</span>주식 펠렛 급여 비율과 고르는 기준은 무엇인가요?</span>
+            <span><span class="q-badge">먹이(펠렛)</span>주식 펠렛 급여 비율과 고르는 기준은 무엇인가요?</span>
             <span class="arrow">▼</span>
           </button>
           <div class="accordion-body">
@@ -1229,7 +1229,7 @@
 
         <div class="accordion-item" data-cat="food">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span><span class="q-badge"> 먹이(알곡)</span>알곡의 잔류농약 세척, 발아 급여, 껍질 제거 팁</span>
+            <span><span class="q-badge">먹이(알곡)</span>알곡의 잔류농약 세척, 발아 급여, 껍질 제거 팁</span>
             <span class="arrow">▼</span>
           </button>
           <div class="accordion-body">
@@ -1246,7 +1246,7 @@
 
         <div class="accordion-item" data-cat="food">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span><span class="q-badge"> 물 관리</span>물 교체 주기와 세균 번식 억제 팁</span>
+            <span><span class="q-badge">물 관리</span>물 교체 주기와 세균 번식 억제 팁</span>
             <span class="arrow">▼</span>
           </button>
           <div class="accordion-body">
@@ -1262,7 +1262,7 @@
 
         <div class="accordion-item" data-cat="health">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span><span class="q-badge emergency"> 초응급</span>암컷 알막힘 및 탈장 증상과 응급 대처법 (24시간 골든타임)</span>
+            <span><span class="q-badge emergency">초응급</span>암컷 알막힘 및 탈장 증상과 응급 대처법 (24시간 골든타임)</span>
             <span class="arrow">▼</span>
           </button>
           <div class="accordion-body">
@@ -1414,7 +1414,7 @@
       document.getElementById('tmiText').textContent = tmiList[nextIndex];
     }
 
-    /* 3. 모란앵무 5종 데이터 (요청하신 원고 및 첨부 사진 순서 반영) */
+    /* 3. 모란앵무 5종 데이터 (실제 사진 URL 연결 + 로컬 백업 경로 지원) */
     const speciesData = [
       {
         id: 'peachface',
@@ -1422,7 +1422,8 @@
         isEyering: false,
         name: '피치페이스 러브버드',
         sciName: 'Agapornis roseicollis',
-        image: 'images/peachface.png',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Agapornis_roseicollis_-two-8a.jpg/640px-Agapornis_roseicollis_-two-8a.jpg',
+        localImage: 'images/peachface.png',
         fallbackSVG: `<svg width="160" height="160" viewBox="0 0 140 140"><circle cx="70" cy="70" r="60" fill="#e8f5e9"/><ellipse cx="70" cy="85" rx="28" ry="34" fill="#55B870"/><circle cx="72" cy="46" r="23" fill="#FF7675"/><circle cx="64" cy="42" r="4" fill="#222"/><path d="M49 46 Q41 50 50 55 Z" fill="#FFEAA7"/></svg>`,
         paragraphs: [
           "모란앵무 중에 제일 흔하고 그래서 가장 저렴하다. 알비노, 코발트 같은 구하기 힘든 희귀한 개체나 성별검사 완료 개체가 아닌 이상 5만 원 안쪽에서 구할 수 있고, 심지어 차비만 받거나 아예 무료분양 해주거나 앵무새 용품을 몇 개 덤으로 주는 경우도 심심찮게 볼 수 있다. 때문에 국내외를 가리지 않고 앵무새 관련 커뮤니티에 모란앵무를 검색하면 거의 대부분이 피치페이스 러브버드 관련글인 경우가 많다.",
@@ -1437,7 +1438,8 @@
         isEyering: true,
         name: '마스크러브버드',
         sciName: 'Agapornis personatus',
-        image: 'images/masked.png',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Agapornis_personatus_-pet_on_cage-8a.jpg/640px-Agapornis_personatus_-pet_on_cage-8a.jpg',
+        localImage: 'images/masked.png',
         fallbackSVG: `<svg width="160" height="160" viewBox="0 0 140 140"><circle cx="70" cy="70" r="60" fill="#fffde7"/><ellipse cx="70" cy="85" rx="28" ry="34" fill="#4CAF50"/><ellipse cx="70" cy="72" rx="24" ry="18" fill="#FDD835"/><circle cx="72" cy="46" r="23" fill="#212121"/><circle cx="64" cy="42" r="6.5" fill="#FFF"/><circle cx="64" cy="42" r="3.5" fill="#111"/><path d="M49 46 Q40 50 50 55 Z" fill="#E53935"/></svg>`,
         paragraphs: [
           "눈테모란앵무 중 가장 많이 키워지는 종이다. 얼굴 전체에 검은 두건을 쓴 듯한 대비와 선명한 흰 눈테, 붉은 부리, 노란 가슴 깃털이 뚜렷한 인상을 준다.",
@@ -1450,7 +1452,8 @@
         isEyering: true,
         name: '피셔러브버드',
         sciName: 'Agapornis fischeri',
-        image: 'images/fischer.png',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Agapornis_fischeri_-two_on_perch-8a.jpg/640px-Agapornis_fischeri_-two_on_perch-8a.jpg',
+        localImage: 'images/fischer.png',
         fallbackSVG: `<svg width="160" height="160" viewBox="0 0 140 140"><circle cx="70" cy="70" r="60" fill="#fff3e0"/><ellipse cx="70" cy="85" rx="28" ry="34" fill="#43A047"/><circle cx="72" cy="46" r="23" fill="#FF7043"/><circle cx="64" cy="42" r="6.5" fill="#FFF"/><circle cx="64" cy="42" r="3.5" fill="#111"/><path d="M49 46 Q40 50 50 55 Z" fill="#E53935"/></svg>`,
         paragraphs: [
           "야생에서는 동아프리카 중부에 국소적으로 자생하며, 주로 탄자니아 북부의 빅토리아호 남쪽과 남동쪽 일대에 분포한다. 가뭄이 심한 해에는 보다 습한 환경을 찾아 르완다와 부룬디 서부 지역으로 이동하기도 한다. 해발 1,100~2,200m의 초원과 드문드문 나무가 자라는 환경에서 작은 무리를 이루어 생활하며, 나무 군락과 초원이 반복되는 서식지를 선호한다.",
@@ -1464,7 +1467,8 @@
         isEyering: true,
         name: '니아사러브버드',
         sciName: 'Agapornis lilianae',
-        image: 'images/nyasa.png',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Agapornis_lilianae_-Liwonde_National_Park%2C_Malawi-8.jpg/640px-Agapornis_lilianae_-Liwonde_National_Park%2C_Malawi-8.jpg',
+        localImage: 'images/nyasa.png',
         fallbackSVG: `<svg width="160" height="160" viewBox="0 0 140 140"><circle cx="70" cy="70" r="60" fill="#f1f8e9"/><ellipse cx="70" cy="85" rx="28" ry="34" fill="#7CB342"/><circle cx="72" cy="46" r="23" fill="#FF8A65"/><circle cx="64" cy="42" r="6" fill="#FFF"/><circle cx="64" cy="42" r="3.5" fill="#111"/><path d="M49 46 Q40 50 50 55 Z" fill="#EF5350"/></svg>`,
         paragraphs: [
           "야생에서는 말라위, 모잠비크, 탄자니아, 잠비아, 짐바브웨에 분포하고 있다. 야생 개체 수는 2만 마리 미만으로 추정되며, 현재는 주로 말라위의 리원데 국립공원에 서식하고 있고 극소수의 일부 개체군이 국립공원 주변의 숲에 분포하고 있다.",
@@ -1477,7 +1481,8 @@
         isEyering: true,
         name: '블랙칙러브버드',
         sciName: 'Agapornis nigrigenis',
-        image: 'images/blackcheeked.png',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Agapornis_nigrigenis_-captive-8a.jpg/640px-Agapornis_nigrigenis_-captive-8a.jpg',
+        localImage: 'images/blackcheeked.png',
         fallbackSVG: `<svg width="160" height="160" viewBox="0 0 140 140"><circle cx="70" cy="70" r="60" fill="#e0f2f1"/><ellipse cx="70" cy="85" rx="28" ry="34" fill="#388E3C"/><circle cx="72" cy="46" r="23" fill="#3E2723"/><circle cx="64" cy="42" r="6.5" fill="#FFF"/><circle cx="64" cy="42" r="3.5" fill="#111"/><path d="M49 46 Q40 50 50 55 Z" fill="#E53935"/></svg>`,
         paragraphs: [
           "잠비아의 낙엽활엽수림을 중심으로 서식하며, 매일 물을 마셔야 하기 때문에 연중 물이 마르지 않는 수원을 반드시 필요로 한다. 건기가 되면 최대 800마리 이상이 모인 대규모 무리를 이루는 모습도 관찰된다. 현재는 잠비아를 주요 서식지로 하며, 그 외에 짐바브웨와 보츠와나, 나미비아에서도 분포하는 것으로 알려져 있다.",
@@ -1486,22 +1491,32 @@
       }
     ];
 
+    function handleImgError(imgEl, localSrc) {
+      if (!imgEl.dataset.triedLocal) {
+        imgEl.dataset.triedLocal = 'true';
+        imgEl.src = localSrc;
+      } else {
+        imgEl.style.display = 'none';
+        if (imgEl.nextElementSibling) {
+          imgEl.nextElementSibling.style.display = 'flex';
+        }
+      }
+    }
+
     function renderSpecies(filter = 'all') {
       const listEl = document.getElementById('speciesList');
       const posterSec = document.getElementById('allMorphsSection');
       const filtered = filter === 'all' ? speciesData : speciesData.filter(s => s.id === filter);
 
-      // 전체보기일 때만 하단 '전체 모란앵무들의 모프를 모아둔 사진' 함께 표시
       posterSec.style.display = (filter === 'all') ? 'block' : 'none';
 
       listEl.innerHTML = filtered.map(item => `
         <article class="species-card" onclick="openSpeciesModal('${item.id}')">
           <div class="species-photo">
             <img src="${item.image}" alt="${item.name} (${item.sciName})"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                 onerror="handleImgError(this, '${item.localImage}')" />
             <div style="display:none; flex-direction:column; align-items:center; justify-content:center; padding:16px; text-align:center;">
               ${item.fallbackSVG}
-              <span style="font-size:0.78rem; color:var(--text-muted); margin-top:6px;">(${item.image})</span>
             </div>
           </div>
           <div class="species-body">
@@ -1531,7 +1546,7 @@
 
       document.getElementById('modalImg').innerHTML = `
         <img src="${item.image}" alt="${item.name}"
-             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+             onerror="handleImgError(this, '${item.localImage}')" />
         <div style="display:none; padding:30px; align-items:center; justify-content:center;">${item.fallbackSVG}</div>
       `;
       document.getElementById('modalBadges').innerHTML = `
@@ -1544,8 +1559,9 @@
     }
 
     function openPosterModal() {
+      const currentPosterSrc = document.getElementById('allMorphsImg').src;
       document.getElementById('modalImg').innerHTML = `
-        <img src="images/all_morphs.png" alt="전체 모란앵무들의 모프를 모아둔 사진" />
+        <img src="${currentPosterSrc}" alt="전체 모란앵무들의 모프를 모아둔 사진" />
       `;
       document.getElementById('modalBadges').innerHTML = `<span class="morph-tag">전체 모프 일람</span>`;
       document.getElementById('modalTitle').textContent = '전체 모란앵무들의 모프를 모아둔 사진';
