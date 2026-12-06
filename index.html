@@ -259,7 +259,7 @@
       background: var(--primary-dark);
     }
 
-    /* ③ 모란앵무란? (상세 백과 스타일) */
+    /* ③ 모란앵무란? */
     .encyc-stack {
       display: flex;
       flex-direction: column;
@@ -345,10 +345,10 @@
       color: var(--text-muted);
     }
 
-    /* ④ 종류 및 색상 */
+    /* ④ 종류 및 색상 (비눈테종 vs 눈테종 5종 + 전체 모프 포스터) */
     .filter-bar {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       margin-bottom: 24px;
     }
@@ -356,8 +356,9 @@
     .filter-btn {
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 9px 18px;
+      padding: 9px 16px;
       border-radius: 999px;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s;
@@ -369,64 +370,149 @@
       border-color: var(--secondary);
     }
 
-    .morph-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 20px;
+    .species-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
     }
 
-    .morph-card {
+    .species-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 20px;
       overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
+      display: grid;
+      grid-template-columns: 320px 1fr;
       box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
     }
 
-    .morph-card:hover {
-      transform: translateY(-5px);
+    .species-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
     }
 
-    .morph-thumb {
-      height: 170px;
+    .species-photo {
+      background: #f5f1ea;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #f8f5f0;
+      min-height: 260px;
+      overflow: hidden;
+      position: relative;
     }
 
-    .morph-body {
-      padding: 18px;
+    .species-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .species-body {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .species-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
     }
 
     .morph-tag {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--primary-dark);
       background: #fff3eb;
-      padding: 3px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
       display: inline-block;
+    }
+
+    .morph-tag.eyering {
+      color: #2b8a83;
+      background: #eefaf9;
+    }
+
+    .species-body h3 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .species-body h3 span.sci-name {
+      font-size: 0.98rem;
+      font-weight: 500;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-left: 6px;
+    }
+
+    .species-text p {
+      font-size: 0.96rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .species-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .click-hint {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* 전체 모프 모아보기 카드 */
+    .all-morphs-poster {
+      margin-top: 36px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .all-morphs-poster h3 {
+      font-size: 1.35rem;
       margin-bottom: 8px;
     }
 
-    .morph-body h4 {
-      font-size: 1.15rem;
-      margin-bottom: 6px;
+    .all-morphs-poster p {
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      font-size: 0.98rem;
     }
 
-    .morph-body p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
+    .poster-frame {
+      max-width: 720px;
+      margin: 0 auto;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #fafafa;
+      cursor: pointer;
+    }
+
+    .poster-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
     }
 
     /* 상세 보기 팝업 (모달) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.55);
+      background: rgba(0, 0, 0, 0.65);
       display: none;
       align-items: center;
       justify-content: center;
@@ -441,19 +527,28 @@
     .modal-box {
       background: var(--surface);
       border-radius: 20px;
-      max-width: 520px;
+      max-width: 680px;
       width: 100%;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
       animation: fadeIn 0.25s ease;
     }
 
     .modal-img {
-      height: 230px;
+      width: 100%;
+      max-height: 380px;
+      background: #f5f1ea;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #f8f5f0;
+      overflow: hidden;
+    }
+
+    .modal-img img {
+      width: 100%;
+      max-height: 380px;
+      object-fit: contain;
     }
 
     .modal-content {
@@ -462,25 +557,27 @@
 
     .modal-content h3 {
       font-size: 1.5rem;
-      margin-bottom: 10px;
+      margin: 8px 0 14px;
     }
 
     .modal-content p {
-      color: var(--text-muted);
-      margin-bottom: 14px;
-      font-size: 0.98rem;
+      color: var(--text);
+      margin-bottom: 12px;
+      font-size: 0.97rem;
+      line-height: 1.7;
     }
 
     .modal-close {
       width: 100%;
-      padding: 12px;
+      padding: 13px;
       background: var(--text);
       color: #fff;
       border: none;
       border-radius: 12px;
       font-weight: 700;
+      font-size: 1rem;
       cursor: pointer;
-      margin-top: 8px;
+      margin-top: 12px;
     }
 
     /* ⑤ 키우는 법 (아코디언 + 위험 음식 표) */
@@ -784,6 +881,12 @@
         text-align: center;
         padding: 32px 24px;
       }
+      .species-card {
+        grid-template-columns: 1fr;
+      }
+      .species-photo {
+        height: 240px;
+      }
       .community-layout {
         grid-template-columns: 1fr;
       }
@@ -830,7 +933,7 @@
       <div class="hero-banner">
         <div class="hero-text">
           <h1>작지만 깊은 사랑을 품은<br>반려조, 모란앵무(Lovebird)</h1>
-          <p>이름의 유래와 생태적 특징부터 다채로운 색상 도감, 새장·먹이·응급 대처까지 집사에게 꼭 필요한 모든 지식과 소통 공간을 담았습니다.</p>
+          <p>이름의 유래와 생태적 특징부터 비눈테종·눈테종 분류 도감, 새장·먹이·응급 대처까지 집사에게 꼭 필요한 모든 지식과 소통 공간을 담았습니다.</p>
           <button class="btn-primary" onclick="navigateTo('about')">모란앵무 백과 읽기 →</button>
         </div>
         <div class="hero-illustration">
@@ -868,7 +971,7 @@
         <div class="shortcut-card" onclick="navigateTo('morphs')">
           <div class="shortcut-icon">🎨</div>
           <h3>종류 및 색상 도감</h3>
-          <p>피치페이스, 블루, 루티노, 바이올렛 등 다양한 모프를 비교해보세요.</p>
+          <p>비눈테종(피치페이스)과 눈테종 4종, 전체 모프 일람표를 비교해보세요.</p>
         </div>
         <div class="shortcut-card" onclick="navigateTo('care')">
           <div class="shortcut-icon">🏠</div>
@@ -892,13 +995,12 @@
       </div>
     </section>
 
-    <!-- ③ [모란앵무란?] 화면 (원고 1 ~ 2-3 반영) -->
+    <!-- ③ [모란앵무란?] 화면 -->
     <section id="about" class="page-section">
       <h2 class="section-title">모란앵무란? (Agapornis)</h2>
       <p class="section-desc">이름의 유래부터 러브버드라 불리는 이유, 성격, 공격성, 생애주기까지 깊이 있게 알아봅니다.</p>
 
       <div class="encyc-stack">
-        <!-- 1. 이름의 유래 -->
         <div class="encyc-card">
           <h3>🌸 1. 이름의 유래</h3>
           <p>
@@ -912,7 +1014,6 @@
           </div>
         </div>
 
-        <!-- 1-2. 러브버드인 이유 -->
         <div class="encyc-card">
           <h3>💕 1-2. '러브버드(Lovebird)'라 불리는 이유</h3>
           <p>
@@ -926,7 +1027,6 @@
           </p>
         </div>
 
-        <!-- 2-1. 성격 -->
         <div class="encyc-card">
           <h3>🦜 2-1. 성격과 행동 특징</h3>
           <p>
@@ -940,7 +1040,6 @@
           </div>
         </div>
 
-        <!-- 2-2. 공격성 -->
         <div class="encyc-card">
           <h3>🦖 2-2. 공격성과 영역 본능 ('모라노사우루스')</h3>
           <p>
@@ -954,7 +1053,6 @@
           </div>
         </div>
 
-        <!-- 2-3. 수명 -->
         <div class="encyc-card">
           <h3>⏳ 2-3. 평균 수명과 생애주기</h3>
           <p>
@@ -986,39 +1084,53 @@
       </div>
     </section>
 
-    <!-- ④ [종류 및 색상] 화면 -->
+    <!-- ④ [종류 및 색상] 화면 (요청하신 5종 + 전체 모프 일람표로 전면 교체) -->
     <section id="morphs" class="page-section">
-      <h2 class="section-title">종류 및 색상 도감</h2>
-      <p class="section-desc">버튼을 눌러 색상/품종별로 필터링하고, 카드를 클릭해 상세 설명을 확인하세요.</p>
+      <h2 class="section-title">모란앵무 종류 및 색상 도감</h2>
+      <p class="section-desc">상단 버튼을 눌러 원하는 종만 골라보거나, 각 종과 하단 모프 표를 클릭해 크게 확인해보세요.</p>
 
+      <!-- 종별 필터 버튼 -->
       <div class="filter-bar">
-        <button class="filter-btn active" onclick="filterMorphs('all', this)">전체보기</button>
-        <button class="filter-btn" onclick="filterMorphs('cherry', this)">체리(피치페이스)</button>
-        <button class="filter-btn" onclick="filterMorphs('blue', this)">블루</button>
-        <button class="filter-btn" onclick="filterMorphs('lutino', this)">루티노</button>
-        <button class="filter-btn" onclick="filterMorphs('violet', this)">바이올렛</button>
+        <button class="filter-btn active" onclick="filterSpecies('all', this)">전체보기</button>
+        <button class="filter-btn" onclick="filterSpecies('peachface', this)">비눈테종: 피치페이스(Agapornis roseicollis)</button>
+        <button class="filter-btn" onclick="filterSpecies('masked', this)">눈테종: 마스크러브버드(Agapornis personatus)</button>
+        <button class="filter-btn" onclick="filterSpecies('fischer', this)">눈테종: 피셔러브버드(Agapornis fischeri)</button>
+        <button class="filter-btn" onclick="filterSpecies('nyasa', this)">눈테종: 니아사러브버드(Agapornis lilianae)</button>
+        <button class="filter-btn" onclick="filterSpecies('blackcheeked', this)">눈테종: 블랙칙러브버드(Agapornis nigrigenis)</button>
       </div>
 
-      <div id="morphGrid" class="morph-grid"></div>
+      <!-- 5개 종 카드 리스트 -->
+      <div id="speciesList" class="species-list"></div>
+
+      <!-- 마지막 사진: 전체 모란앵무들의 모프를 모아둔 사진 -->
+      <div id="allMorphsSection" class="all-morphs-poster">
+        <h3>🎨 전체 모란앵무들의 모프를 모아둔 사진</h3>
+        <p>비눈테종과 눈테종에서 발현되는 다채로운 모란앵무 모프(색상 변이)들을 한눈에 비교해 볼 수 있는 일람표입니다. (클릭 시 확대)</p>
+        <div class="poster-frame" onclick="openPosterModal()">
+          <img src="images/all_morphs.png" alt="전체 모란앵무들의 모프를 모아둔 사진" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <div style="display:none; padding:48px 20px; color:var(--text-muted);">
+            🖼️ <strong>images/all_morphs.png</strong> 파일을 같은 폴더의 <code>images</code> 디렉토리에 넣어주시면 전체 모란앵무 모프 표가 표시됩니다.
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- ⑤ [키우는 법] 화면 (원고 2-4 ~ 2-10 완전 반영) -->
+    <!-- ⑤ [키우는 법] 화면 -->
     <section id="care" class="page-section">
       <h2 class="section-title">심화 사육 및 응급 처치 가이드</h2>
       <p class="section-desc">새장 환경부터 먹이·물 위생, 알막힘·탈장 응급 대처법까지 항목을 클릭해 자세히 확인하세요.</p>
 
       <div class="filter-bar">
         <button class="filter-btn active" onclick="filterCare('all', this)">전체보기 (9)</button>
-        <button class="filter-btn" onclick="filterCare('cage', this)">🏠 새장·장난감 (2-4~2-8)</button>
-        <button class="filter-btn" onclick="filterCare('food', this)">🌾 먹이·물 관리 (2-9)</button>
-        <button class="filter-btn" onclick="filterCare('health', this)">🚨 알막힘·응급 (2-10)</button>
+        <button class="filter-btn" onclick="filterCare('cage', this)">🏠 새장·장난감 </button>
+        <button class="filter-btn" onclick="filterCare('food', this)">🌾 먹이·물 관리 </button>
+        <button class="filter-btn" onclick="filterCare('health', this)">🚨 알막힘·응급 </button>
       </div>
 
       <div class="accordion" id="careAccordion">
-        <!-- 세장의 크기 -->
         <div class="accordion-item open" data-cat="cage">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span><span class="q-badge">2-4 새장 크기</span>어떤 새장을 선택해야 하나요? (가로 비행 & 600날림장)</span>
+            <span><span class="q-badge"> 새장 크기</span>어떤 새장을 선택해야 하나요? (가로 비행 & 600날림장)</span>
             <span class="arrow">▼</span>
           </button>
           <div class="accordion-body">
@@ -1033,10 +1145,9 @@
           </div>
         </div>
 
-        <!-- 세장의 위치 -->
         <div class="accordion-item" data-cat="cage">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span><span class="q-badge">2-5 새장 위치</span>적정 온도와 햇빛(UVB)은 어떻게 맞춰주나요?</span>
+            <span><span class="q-badge"> 새장 위치</span>적정 온도와 햇빛(UVB)은 어떻게 맞춰주나요?</span>
             <span class="arrow">▼</span>
           </button>
           <div class="accordion-body">
@@ -1050,10 +1161,9 @@
           </div>
         </div>
 
-        <!-- 세장의 관리 -->
         <div class="accordion-item" data-cat="cage">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span><span class="q-badge">2-6 새장 관리</span>새장은 반영구적인가요? 도금 새장 vs 도색 새장</span>
+            <span><span class="q-badge"> 새장 관리</span>새장은 반영구적인가요? 도금 새장 vs 도색 새장</span>
             <span class="arrow">▼</span>
           </button>
           <div class="accordion-body">
@@ -1067,10 +1177,9 @@
           </div>
         </div>
 
-        <!-- 탈출 방지 -->
         <div class="accordion-item" data-cat="cage">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span><span class="q-badge">2-7 탈출 방지</span>새장 문을 스스로 열고 탈출할 수도 있나요?</span>
+            <span><span class="q-badge"> 탈출 방지</span>새장 문을 스스로 열고 탈출할 수도 있나요?</span>
             <span class="arrow">▼</span>
           </button>
           <div class="accordion-body">
@@ -1084,10 +1193,9 @@
           </div>
         </div>
 
-        <!-- 장난감과 횃대·포치 -->
         <div class="accordion-item" data-cat="cage">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span><span class="q-badge">2-8 장난감</span>장난감, 횃대, 수면 포치는 어떻게 구성하나요?</span>
+            <span><span class="q-badge"> 장난감</span>장난감, 횃대, 수면 포치는 어떻게 구성하나요?</span>
             <span class="arrow">▼</span>
           </button>
           <div class="accordion-body">
@@ -1102,10 +1210,9 @@
           </div>
         </div>
 
-        <!-- 펠렛과 전체 식단 -->
         <div class="accordion-item" data-cat="food">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span><span class="q-badge">2-9 먹이(펠렛)</span>주식 펠렛 급여 비율과 고르는 기준은 무엇인가요?</span>
+            <span><span class="q-badge"> 먹이(펠렛)</span>주식 펠렛 급여 비율과 고르는 기준은 무엇인가요?</span>
             <span class="arrow">▼</span>
           </button>
           <div class="accordion-body">
@@ -1120,10 +1227,9 @@
           </div>
         </div>
 
-        <!-- 알곡 세척과 껍질 관리 -->
         <div class="accordion-item" data-cat="food">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span><span class="q-badge">2-9 먹이(알곡)</span>알곡의 잔류농약 세척, 발아 급여, 껍질 제거 팁</span>
+            <span><span class="q-badge"> 먹이(알곡)</span>알곡의 잔류농약 세척, 발아 급여, 껍질 제거 팁</span>
             <span class="arrow">▼</span>
           </button>
           <div class="accordion-body">
@@ -1138,10 +1244,9 @@
           </div>
         </div>
 
-        <!-- 물 관리 -->
         <div class="accordion-item" data-cat="food">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span><span class="q-badge">2-9 물 관리</span>물 교체 주기와 세균 번식 억제 팁</span>
+            <span><span class="q-badge"> 물 관리</span>물 교체 주기와 세균 번식 억제 팁</span>
             <span class="arrow">▼</span>
           </button>
           <div class="accordion-body">
@@ -1155,10 +1260,9 @@
           </div>
         </div>
 
-        <!-- 알막힘과 탈장 응급처치 -->
         <div class="accordion-item" data-cat="health">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span><span class="q-badge emergency">2-10 초응급</span>암컷 알막힘 및 탈장 증상과 응급 대처법 (24시간 골든타임)</span>
+            <span><span class="q-badge emergency"> 초응급</span>암컷 알막힘 및 탈장 증상과 응급 대처법 (24시간 골든타임)</span>
             <span class="arrow">▼</span>
           </button>
           <div class="accordion-body">
@@ -1266,10 +1370,9 @@
     <div class="modal-box">
       <div id="modalImg" class="modal-img"></div>
       <div class="modal-content">
-        <span id="modalTag" class="morph-tag"></span>
+        <div id="modalBadges" class="species-badges"></div>
         <h3 id="modalTitle"></h3>
-        <p id="modalDesc"></p>
-        <p id="modalFeature" style="font-weight: 600; color: var(--text);"></p>
+        <div id="modalDesc"></div>
         <button class="modal-close" onclick="closeModal()">닫기</button>
       </div>
     </div>
@@ -1294,11 +1397,11 @@
     /* 2. 오늘의 앵무 TMI 랜덤 기능 */
     const tmiList = [
       "'모란앵무'라는 이름은 단추를 뜻하는 일본어 '보탕(ボタン)'을 모란꽃(牡丹)으로 오해해 독음하면서 유래되었습니다!",
-      "모란앵무는 다른 종의 새에게 매우 공격적이어서 애조인들 사이에서 '모라노사우루스'라는 별명으로 불리기도 합니다.",
-      "암컷 모란앵무는 둥지를 짓기 위해 종이나 골판지를 길게 찢어 허리 깃털 사이에 꽂아 나르는 습성이 있습니다.",
-      "앵무새는 세로가 아닌 가로로 비행하기 때문에 1~2마리 기준 가로 60cm 이상의 '600 날림장'이 권장됩니다.",
-      "알곡 그릇에 빈 껍데기만 쌓이면 모이가 가득 찬 것처럼 보여 아사할 수 있으므로 매일 껍질을 불어 제거해야 합니다.",
-      "언어 모방 능력은 거의 없어 한두 단어를 불분명하게 따라 하는 수준이지만, 기분이 좋으면 꿍얼거리듯 수다를 떱니다."
+      "비눈테종인 피치페이스 러브버드는 모란앵무 중 가장 흔하며, 미국 피닉스에서는 야생화되어 냉방기 실외기 위에서 체온을 낮추는 모습도 관찰됩니다.",
+      "눈테종 중 마스크러브버드가 가장 많이 사육되며, 피셔러브버드는 야생 개체 보호를 위해 1992년부터 수출 허가가 중단되었습니다.",
+      "니아사러브버드는 야생 개체 수가 2만 마리 미만으로 추정되며 주로 말라위 리원데 국립공원에 서식합니다.",
+      "블랙칙러브버드는 매일 물을 마셔야 해 수원이 필수적이며, 건기에는 최대 800마리 이상의 대규모 무리를 이룹니다.",
+      "모란앵무는 다른 종의 새에게 매우 공격적이어서 애조인들 사이에서 '모라노사우루스'라는 별명으로 불리기도 합니다."
     ];
 
     let lastTmiIndex = 0;
@@ -1311,105 +1414,142 @@
       document.getElementById('tmiText').textContent = tmiList[nextIndex];
     }
 
-    /* 3. 종류 및 색상 데이터 */
-    function createBirdSVG(bodyColor, faceColor, wingColor, beakColor = "#FFEAA7") {
-      return `
-        <svg width="130" height="130" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="70" cy="70" r="58" fill="#FFFFFF" opacity="0.7"/>
-          <ellipse cx="70" cy="84" rx="28" ry="35" fill="${bodyColor}"/>
-          <path d="M55 68 Q75 82 68 112 Q48 100 55 68 Z" fill="${wingColor}"/>
-          <circle cx="72" cy="46" r="23" fill="${faceColor}"/>
-          <circle cx="64" cy="42" r="4" fill="#2D3436"/>
-          <circle cx="63" cy="41" r="1.5" fill="#FFF"/>
-          <path d="M49 46 Q41 50 50 55 Z" fill="${beakColor}"/>
-          <path d="M62 117 L59 126 M78 117 L81 126" stroke="#E17055" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      `;
-    }
-
-    const morphData = [
+    /* 3. 모란앵무 5종 데이터 (요청하신 원고 및 첨부 사진 순서 반영) */
+    const speciesData = [
       {
-        id: 1,
-        category: 'cherry',
-        tag: '체리(피치페이스)',
-        name: '노멀 그린 피치페이스',
-        summary: '선명한 연두색 몸통에 복숭아빛 얼굴을 가진 야생 원종에 가까운 모란앵무입니다.',
-        detail: '유전적으로 가장 튼튼하고 장수하는 편에 속하는 기본 모프로, 이마에서 뺨까지 이어지는 붉은 살구색과 진초록빛 날개의 대비가 아름답습니다.',
-        feature: '특징: 비눈테종으로 눈테종에 비해 입질이 다소 순한 편이며 꼬리 끝에 푸른빛이 감돕니다.',
-        svg: createBirdSVG('#55B870', '#FF7675', '#3D9956')
+        id: 'peachface',
+        groupTag: '1. 비눈테종',
+        isEyering: false,
+        name: '피치페이스 러브버드',
+        sciName: 'Agapornis roseicollis',
+        image: 'images/peachface.png',
+        fallbackSVG: `<svg width="160" height="160" viewBox="0 0 140 140"><circle cx="70" cy="70" r="60" fill="#e8f5e9"/><ellipse cx="70" cy="85" rx="28" ry="34" fill="#55B870"/><circle cx="72" cy="46" r="23" fill="#FF7675"/><circle cx="64" cy="42" r="4" fill="#222"/><path d="M49 46 Q41 50 50 55 Z" fill="#FFEAA7"/></svg>`,
+        paragraphs: [
+          "모란앵무 중에 제일 흔하고 그래서 가장 저렴하다. 알비노, 코발트 같은 구하기 힘든 희귀한 개체나 성별검사 완료 개체가 아닌 이상 5만 원 안쪽에서 구할 수 있고, 심지어 차비만 받거나 아예 무료분양 해주거나 앵무새 용품을 몇 개 덤으로 주는 경우도 심심찮게 볼 수 있다. 때문에 국내외를 가리지 않고 앵무새 관련 커뮤니티에 모란앵무를 검색하면 거의 대부분이 피치페이스 러브버드 관련글인 경우가 많다.",
+          "야생에서는 앙골라, 나미비아, 남아프리카공화국 등지에 분포하고 있다. 아프리카 남서부의 건조하고 개방된 환경에 서식하는 종으로, 분포 범위는 앙골라 남서부에서 나미비아 대부분을 거쳐 남아프리카공화국 북서부의 오렌지강 하류 유역까지 이어진다. 주로 해발 1,600m 이하의 활엽수림, 반사막, 산악 지대에서 생활하며, 물이 있는 환경에 크게 의존하기 때문에 웅덩이나 수원을 중심으로 모여 물을 마시는 모습이 자주 관찰된다.",
+          "사육 개체가 탈출해 야생에 정착한 사례도 많다. 대표적으로 미국 애리조나주 피닉스에는 야생화된 개체군이 형성되어 있으며, 도심과 교외를 가리지 않고 다양한 환경에서 살아간다. 일부는 선인장을 둥지로 이용하기도 한다. 여름철 기온이 40℃를 넘는 피닉스에서는 냉방기 실외기의 통풍구 위에 다수가 모여 체온을 낮추는 행동도 발견되었다. 이 밖에도 하와이의 마우이섬과 하와이섬에서도 야생화된 개체군이 확인되며, 푸에르토리코에서도 관찰 기록이 있으나 현재까지 번식 사례는 보고되지 않아 대부분 사육 개체가 탈출한 것으로 여겨진다.",
+          "일부 지역에서는 애완조류 거래를 위한 남획으로 개체 수가 감소했지만, 인공 저수지와 급수 시설의 증가, 건축물 등 새로운 둥지 장소에다 둥지를 틀면서 오히려 개체 수가 늘어난 것으로 추정된다."
+        ]
       },
       {
-        id: 2,
-        category: 'blue',
-        tag: '블루',
-        name: '화이트페이스 블루 (더치블루)',
-        summary: '청량한 하늘빛 몸통과 순백색 얼굴이 조화를 이루는 인기 모프입니다.',
-        detail: '붉은 색소(시타신)가 줄어들어 얼굴의 복숭아빛이 하얗게 변하고 몸 전체가 시원한 청록·하늘색을 띠는 품종입니다.',
-        feature: '특징: 차분하고 우아한 파스텔톤 색감으로 실내에서도 눈에 띄는 매력을 지녔습니다.',
-        svg: createBirdSVG('#4ECDC4', '#FAF8F5', '#34A8A0')
+        id: 'masked',
+        groupTag: '2. 눈테종 (2-1)',
+        isEyering: true,
+        name: '마스크러브버드',
+        sciName: 'Agapornis personatus',
+        image: 'images/masked.png',
+        fallbackSVG: `<svg width="160" height="160" viewBox="0 0 140 140"><circle cx="70" cy="70" r="60" fill="#fffde7"/><ellipse cx="70" cy="85" rx="28" ry="34" fill="#4CAF50"/><ellipse cx="70" cy="72" rx="24" ry="18" fill="#FDD835"/><circle cx="72" cy="46" r="23" fill="#212121"/><circle cx="64" cy="42" r="6.5" fill="#FFF"/><circle cx="64" cy="42" r="3.5" fill="#111"/><path d="M49 46 Q40 50 50 55 Z" fill="#E53935"/></svg>`,
+        paragraphs: [
+          "눈테모란앵무 중 가장 많이 키워지는 종이다. 얼굴 전체에 검은 두건을 쓴 듯한 대비와 선명한 흰 눈테, 붉은 부리, 노란 가슴 깃털이 뚜렷한 인상을 준다.",
+          "야생에서는 탄자니아 북동부 지역에 분포하고 있다."
+        ]
       },
       {
-        id: 3,
-        category: 'lutino',
-        tag: '루티노',
-        name: '루티노 피치페이스',
-        summary: '병아리처럼 화사한 노란 몸통에 붉은 얼굴을 가진 밝은 색상의 모프입니다.',
-        detail: '멜라닌 색소가 결핍되어 몸 전체가 선명한 레몬빛 노란색으로 발현되며, 붉은 눈동자와 다홍빛 얼굴이 특징입니다.',
-        feature: '특징: 빛을 받으면 황금빛처럼 빛나며, 발톱과 부리가 연한 살구색을 띱니다.',
-        svg: createBirdSVG('#FFE156', '#FF6B6B', '#F4C430', '#FFD3B6')
+        id: 'fischer',
+        groupTag: '2. 눈테종 (2-2)',
+        isEyering: true,
+        name: '피셔러브버드',
+        sciName: 'Agapornis fischeri',
+        image: 'images/fischer.png',
+        fallbackSVG: `<svg width="160" height="160" viewBox="0 0 140 140"><circle cx="70" cy="70" r="60" fill="#fff3e0"/><ellipse cx="70" cy="85" rx="28" ry="34" fill="#43A047"/><circle cx="72" cy="46" r="23" fill="#FF7043"/><circle cx="64" cy="42" r="6.5" fill="#FFF"/><circle cx="64" cy="42" r="3.5" fill="#111"/><path d="M49 46 Q40 50 50 55 Z" fill="#E53935"/></svg>`,
+        paragraphs: [
+          "야생에서는 동아프리카 중부에 국소적으로 자생하며, 주로 탄자니아 북부의 빅토리아호 남쪽과 남동쪽 일대에 분포한다. 가뭄이 심한 해에는 보다 습한 환경을 찾아 르완다와 부룬디 서부 지역으로 이동하기도 한다. 해발 1,100~2,200m의 초원과 드문드문 나무가 자라는 환경에서 작은 무리를 이루어 생활하며, 나무 군락과 초원이 반복되는 서식지를 선호한다.",
+          "야생 개체 수는 약 29만~100만 마리로 추정되지만, 애완조류 거래를 위한 포획의 영향으로 보호구역 외부에 서식하는 개체는 거의 없다고 봐야 한다. 이러한 개체수 감소를 막기 위해 1992년부터 수출 허가가 중단되었다.",
+          "사육 개체가 탈출해 야생에서 발견되는 사례도 있으며, 푸에르토리코와 미국 플로리다에서 관찰된 개체들은 대부분 탈출한 애완조로 추정되며 현재까지 번식이 확인된 사례는 없다. 반면 포르투갈 알가르브 지역의 포르시스, 아르마상드페라, 라고아 일대에서는 약 100쌍 규모의 번식 개체군이 야생에서 서식하는 것으로 알려져 있으며, 미국령 버진아일랜드에서도 야생 개체가 관찰된 바 있다."
+        ]
       },
       {
-        id: 4,
-        category: 'violet',
-        tag: '바이올렛',
-        name: '바이올렛 화이트페이스',
-        summary: '신비로운 보랏빛 깃털과 하얀 얼굴이 어우러진 고급스러운 모프입니다.',
-        detail: '블루 계통에 바이올렛 인자가 더해져 빛의 각도에 따라 깊은 남보라색과 청보라색이 오묘하게 빛나는 품종입니다.',
-        feature: '특징: 날개 깃털 끝부분이 더욱 짙은 보랏빛을 띠어 화려한 인상을 줍니다.',
-        svg: createBirdSVG('#7C6AE6', '#FFFFFF', '#5E4BC4')
+        id: 'nyasa',
+        groupTag: '2. 눈테종 (2-3)',
+        isEyering: true,
+        name: '니아사러브버드',
+        sciName: 'Agapornis lilianae',
+        image: 'images/nyasa.png',
+        fallbackSVG: `<svg width="160" height="160" viewBox="0 0 140 140"><circle cx="70" cy="70" r="60" fill="#f1f8e9"/><ellipse cx="70" cy="85" rx="28" ry="34" fill="#7CB342"/><circle cx="72" cy="46" r="23" fill="#FF8A65"/><circle cx="64" cy="42" r="6" fill="#FFF"/><circle cx="64" cy="42" r="3.5" fill="#111"/><path d="M49 46 Q40 50 50 55 Z" fill="#EF5350"/></svg>`,
+        paragraphs: [
+          "야생에서는 말라위, 모잠비크, 탄자니아, 잠비아, 짐바브웨에 분포하고 있다. 야생 개체 수는 2만 마리 미만으로 추정되며, 현재는 주로 말라위의 리원데 국립공원에 서식하고 있고 극소수의 일부 개체군이 국립공원 주변의 숲에 분포하고 있다.",
+          "그러나 현지에서 농경지 개발로 인해 먹이 활동과 번식에 필요한 서식지가 지속적으로 훼손되면서 분포 범위는 점차 리원데 국립공원으로 제한되고 있다. 국립공원 외부의 서식지는 명확히 조사되지 않았으나, 현재 남아 있는 서식지는 미옴보 산림보호구역에 국한된 것으로 알려져 있다."
+        ]
       },
       {
-        id: 5,
-        category: 'cherry',
-        tag: '체리(피치페이스)',
-        name: '골든체리 (오스트레일리안 시나몬)',
-        summary: '따뜻한 라임빛 몸통과 부드러운 파스텔 피치 얼굴을 가진 온화한 색감의 모프입니다.',
-        detail: '일반 노멀 그린보다 검은 멜라닌 색소가 옅어 전체적으로 부드러운 연두빛과 연갈색 날개 끝을 보여줍니다.',
-        feature: '특징: 온순하고 포근한 파스텔 톤 덕분에 초보 집사들에게도 인기가 높습니다.',
-        svg: createBirdSVG('#9BE564', '#FF9A8B', '#7DC946')
+        id: 'blackcheeked',
+        groupTag: '2. 눈테종 (2-4)',
+        isEyering: true,
+        name: '블랙칙러브버드',
+        sciName: 'Agapornis nigrigenis',
+        image: 'images/blackcheeked.png',
+        fallbackSVG: `<svg width="160" height="160" viewBox="0 0 140 140"><circle cx="70" cy="70" r="60" fill="#e0f2f1"/><ellipse cx="70" cy="85" rx="28" ry="34" fill="#388E3C"/><circle cx="72" cy="46" r="23" fill="#3E2723"/><circle cx="64" cy="42" r="6.5" fill="#FFF"/><circle cx="64" cy="42" r="3.5" fill="#111"/><path d="M49 46 Q40 50 50 55 Z" fill="#E53935"/></svg>`,
+        paragraphs: [
+          "잠비아의 낙엽활엽수림을 중심으로 서식하며, 매일 물을 마셔야 하기 때문에 연중 물이 마르지 않는 수원을 반드시 필요로 한다. 건기가 되면 최대 800마리 이상이 모인 대규모 무리를 이루는 모습도 관찰된다. 현재는 잠비아를 주요 서식지로 하며, 그 외에 짐바브웨와 보츠와나, 나미비아에서도 분포하는 것으로 알려져 있다.",
+          "이 종은 지속적인 서식지 감소로 인해 개체 수가 줄어들고 있어 국제적으로 취약 등급으로 지정되어 있다. 수원의 점진적인 고갈과 가뭄, 농경지 확대, 사냥과 포획, 어업 활동, 벌목, 질병 등이 주요 감소 요인으로 지목되며, 현재 성숙한 야생 개체 수는 약 2,500~9,999마리로 추정된다. 다만 일부 개체군은 자연보호구역에서 보호받고 있으며, 종 보전을 위한 관리 및 보전 계획도 시행되고 있다."
+        ]
       }
     ];
 
-    function renderMorphs(filter = 'all') {
-      const grid = document.getElementById('morphGrid');
-      const filtered = filter === 'all' ? morphData : morphData.filter(m => m.category === filter);
+    function renderSpecies(filter = 'all') {
+      const listEl = document.getElementById('speciesList');
+      const posterSec = document.getElementById('allMorphsSection');
+      const filtered = filter === 'all' ? speciesData : speciesData.filter(s => s.id === filter);
 
-      grid.innerHTML = filtered.map(item => `
-        <div class="morph-card" onclick="openMorphModal(${item.id})">
-          <div class="morph-thumb">${item.svg}</div>
-          <div class="morph-body">
-            <span class="morph-tag">${item.tag}</span>
-            <h4>${item.name}</h4>
-            <p>${item.summary}</p>
+      // 전체보기일 때만 하단 '전체 모란앵무들의 모프를 모아둔 사진' 함께 표시
+      posterSec.style.display = (filter === 'all') ? 'block' : 'none';
+
+      listEl.innerHTML = filtered.map(item => `
+        <article class="species-card" onclick="openSpeciesModal('${item.id}')">
+          <div class="species-photo">
+            <img src="${item.image}" alt="${item.name} (${item.sciName})"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div style="display:none; flex-direction:column; align-items:center; justify-content:center; padding:16px; text-align:center;">
+              ${item.fallbackSVG}
+              <span style="font-size:0.78rem; color:var(--text-muted); margin-top:6px;">(${item.image})</span>
+            </div>
           </div>
-        </div>
+          <div class="species-body">
+            <div class="species-badges">
+              <span class="morph-tag ${item.isEyering ? 'eyering' : ''}">${item.groupTag}</span>
+              <span class="morph-tag">${item.isEyering ? '눈테종' : '비눈테종'}</span>
+            </div>
+            <h3>${item.name}<span class="sci-name">(${item.sciName})</span></h3>
+            <div class="species-text">
+              ${item.paragraphs.map(p => `<p>${p}</p>`).join('')}
+            </div>
+            <div class="click-hint">🔍 클릭하여 사진 및 상세 설명 크게 보기</div>
+          </div>
+        </article>
       `).join('');
     }
 
-    function filterMorphs(category, btn) {
+    function filterSpecies(speciesId, btn) {
       document.querySelectorAll('#morphs .filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      renderMorphs(category);
+      renderSpecies(speciesId);
     }
 
-    function openMorphModal(id) {
-      const item = morphData.find(m => m.id === id);
+    function openSpeciesModal(speciesId) {
+      const item = speciesData.find(s => s.id === speciesId);
       if (!item) return;
-      document.getElementById('modalImg').innerHTML = item.svg;
-      document.getElementById('modalTag').textContent = item.tag;
-      document.getElementById('modalTitle').textContent = item.name;
-      document.getElementById('modalDesc').textContent = item.detail;
-      document.getElementById('modalFeature').textContent = item.feature;
+
+      document.getElementById('modalImg').innerHTML = `
+        <img src="${item.image}" alt="${item.name}"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div style="display:none; padding:30px; align-items:center; justify-content:center;">${item.fallbackSVG}</div>
+      `;
+      document.getElementById('modalBadges').innerHTML = `
+        <span class="morph-tag ${item.isEyering ? 'eyering' : ''}">${item.groupTag}</span>
+        <span class="morph-tag">${item.isEyering ? '눈테종' : '비눈테종'}</span>
+      `;
+      document.getElementById('modalTitle').innerHTML = `${item.name} <span style="font-size:1rem; font-weight:500; font-style:italic; color:var(--text-muted);">(${item.sciName})</span>`;
+      document.getElementById('modalDesc').innerHTML = item.paragraphs.map(p => `<p>${p}</p>`).join('');
+      document.getElementById('morphModal').classList.add('open');
+    }
+
+    function openPosterModal() {
+      document.getElementById('modalImg').innerHTML = `
+        <img src="images/all_morphs.png" alt="전체 모란앵무들의 모프를 모아둔 사진" />
+      `;
+      document.getElementById('modalBadges').innerHTML = `<span class="morph-tag">전체 모프 일람</span>`;
+      document.getElementById('modalTitle').textContent = '전체 모란앵무들의 모프를 모아둔 사진';
+      document.getElementById('modalDesc').innerHTML = `<p>비눈테종(피치페이스)과 다양한 눈테종 모란앵무에서 나타나는 색상 변이(모프)들을 한눈에 비교할 수 있는 도감 자료입니다.</p>`;
       document.getElementById('morphModal').classList.add('open');
     }
 
@@ -1450,8 +1590,8 @@
         content: '오늘 우리 집 체리 모란앵무가 처음으로 제 손가락 위에 올라와서 부리를 사각사각 갈았어요! 일주일 동안 조 이삭으로 기다린 보람이 있네요 🦜💛',
         likes: 12,
         comments: [
-          { author: '루티노아빠', text: '축하드려요! 부리 가는 소리는 정말 기분 좋다는 신호죠~' },
-          { author: '블루러버', text: '핸들링 성공 부럽습니다! 저도 천천히 시도해봐야겠어요.' }
+          { author: '마스크집사', text: '축하드려요! 부리 가는 소리는 정말 기분 좋다는 신호죠~' },
+          { author: '피셔러버', text: '핸들링 성공 부럽습니다! 저도 천천히 시도해봐야겠어요.' }
         ]
       },
       {
@@ -1575,7 +1715,7 @@
     }
 
     // 초기 렌더링
-    renderMorphs();
+    renderSpecies();
     renderPosts();
   </script>
 </body>
