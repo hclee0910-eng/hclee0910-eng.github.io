@@ -17,6 +17,8 @@
       --border: #eee6dc;
       --danger-bg: #fff2f2;
       --danger-text: #d63031;
+      --warn-bg: #fff9e6;
+      --warn-border: #ffe082;
       --shadow: 0 8px 24px rgba(45, 52, 54, 0.06);
       --radius: 16px;
     }
@@ -31,7 +33,7 @@
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.7;
       padding-top: 74px;
     }
 
@@ -54,7 +56,7 @@
 
     .nav-container {
       width: 100%;
-      max-width: 1100px;
+      max-width: 1120px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -112,7 +114,7 @@
 
     /* 공통 컨테이너 및 섹션 전환 */
     main {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 36px 20px 80px;
     }
@@ -232,7 +234,7 @@
     }
 
     .tmi-content {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 600;
       margin: 12px 0 20px;
       min-height: 54px;
@@ -257,57 +259,90 @@
       background: var(--primary-dark);
     }
 
-    /* ③ 모란앵무란? */
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
+    /* ③ 모란앵무란? (상세 백과 스타일) */
+    .encyc-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
     }
 
-    .info-card {
+    .encyc-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 26px;
+      padding: 28px;
       box-shadow: var(--shadow);
     }
 
-    .info-card h3 {
-      font-size: 1.25rem;
+    .encyc-card h3 {
+      font-size: 1.3rem;
       margin-bottom: 14px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       color: var(--primary-dark);
+      border-bottom: 2px solid #fff3eb;
+      padding-bottom: 10px;
     }
 
-    .info-list {
-      list-style: none;
-    }
-
-    .info-list li {
-      padding: 8px 0;
-      border-bottom: 1px solid #f4f0ea;
-      font-size: 0.96rem;
-    }
-
-    .info-list li:last-child {
-      border-bottom: none;
-    }
-
-    .info-list strong {
-      display: inline-block;
-      width: 95px;
+    .encyc-card p {
+      font-size: 0.98rem;
       color: var(--text);
+      margin-bottom: 12px;
     }
 
-    .caution-card {
+    .encyc-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight-note {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 0 12px 12px 0;
+      font-size: 0.93rem;
+      margin-top: 12px;
+    }
+
+    .danger-note {
       background: var(--danger-bg);
-      border-color: #ffd6d6;
+      border-left: 4px solid var(--danger-text);
+      padding: 14px 16px;
+      border-radius: 0 12px 12px 0;
+      font-size: 0.93rem;
+      margin-top: 12px;
+      color: #4a1c1c;
     }
 
-    .caution-card h3 {
-      color: var(--danger-text);
+    .life-stage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .life-stage-item {
+      background: #faf7f2;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .life-stage-item .age {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
+    .life-stage-item .stage-name {
+      font-weight: 700;
+      margin: 4px 0;
+    }
+
+    .life-stage-item .stage-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
     }
 
     /* ④ 종류 및 색상 */
@@ -464,36 +499,70 @@
       box-shadow: var(--shadow);
     }
 
+    .accordion-item.hidden {
+      display: none;
+    }
+
     .accordion-header {
       width: 100%;
       background: none;
       border: none;
       padding: 20px 24px;
       text-align: left;
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       font-weight: 700;
       color: var(--text);
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
     }
 
     .accordion-header:hover {
       background: #fcfaf7;
     }
 
+    .q-badge {
+      font-size: 0.76rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #eefaf9;
+      color: #2b8a83;
+      margin-right: 8px;
+      white-space: nowrap;
+    }
+
+    .q-badge.emergency {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
     .accordion-body {
       max-height: 0;
       overflow: hidden;
-      transition: max-height 0.3s ease;
+      transition: max-height 0.35s ease;
       padding: 0 24px;
-      color: var(--text-muted);
+      color: var(--text);
+      font-size: 0.96rem;
     }
 
     .accordion-item.open .accordion-body {
-      max-height: 300px;
-      padding: 0 24px 20px;
+      max-height: 1500px;
+      padding: 4px 24px 24px;
+      border-top: 1px solid #f4f0ea;
+    }
+
+    .accordion-body p {
+      margin-top: 12px;
+    }
+
+    .accordion-body ul {
+      margin: 10px 0 10px 20px;
+    }
+
+    .accordion-body li {
+      margin-bottom: 6px;
     }
 
     .accordion-item.open .arrow {
@@ -532,7 +601,7 @@
       font-weight: 700;
     }
 
-    /* ⑥ 소통 라운지 (추가된 커뮤니티 화면) */
+    /* ⑥ 소통 라운지 */
     .community-layout {
       display: grid;
       grid-template-columns: 340px 1fr;
@@ -737,7 +806,7 @@
 </head>
 <body>
 
-  <!-- ① 상단 고정 메뉴 (미니게임 제외, 소통 라운지 포함) -->
+  <!-- ① 상단 고정 메뉴 -->
   <header>
     <div class="nav-container">
       <a class="logo" onclick="navigateTo('home')">
@@ -760,15 +829,13 @@
     <section id="home" class="page-section active">
       <div class="hero-banner">
         <div class="hero-text">
-          <h1>작지만 깊은 사랑을 품은<br>반려조, 모란앵무의 세계</h1>
-          <p>아프리카에서 온 애정 가득한 '러브버드'의 특징부터 다채로운 색상 도감, 올바른 사육 가이드와 집사들의 소통 공간까지 한곳에서 만나보세요.</p>
-          <button class="btn-primary" onclick="navigateTo('about')">모란앵무 알아보기 →</button>
+          <h1>작지만 깊은 사랑을 품은<br>반려조, 모란앵무(Lovebird)</h1>
+          <p>이름의 유래와 생태적 특징부터 다채로운 색상 도감, 새장·먹이·응급 대처까지 집사에게 꼭 필요한 모든 지식과 소통 공간을 담았습니다.</p>
+          <button class="btn-primary" onclick="navigateTo('about')">모란앵무 백과 읽기 →</button>
         </div>
         <div class="hero-illustration">
-          <!-- 귀여운 모란앵무 커플 일러스트 SVG -->
           <svg width="230" height="200" viewBox="0 0 240 210" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="120" cy="105" r="92" fill="#FFF8EE" opacity="0.85"/>
-            <!-- 왼쪽 체리 모란앵무 -->
             <g transform="translate(38, 42)">
               <ellipse cx="45" cy="82" rx="28" ry="38" fill="#55B870"/>
               <circle cx="45" cy="44" r="24" fill="#FF7675"/>
@@ -778,7 +845,6 @@
               <path d="M21 44 Q14 48 22 53 Z" fill="#FFEAA7"/>
               <path d="M35 118 L32 128 M52 118 L55 128" stroke="#E17055" stroke-width="3" stroke-linecap="round"/>
             </g>
-            <!-- 오른쪽 블루 모란앵무 -->
             <g transform="translate(112, 46)">
               <ellipse cx="45" cy="80" rx="27" ry="36" fill="#4ECDC4"/>
               <circle cx="45" cy="43" r="23" fill="#F7F1E3"/>
@@ -787,7 +853,6 @@
               <path d="M68 43 Q75 47 67 52 Z" fill="#FFEAA7"/>
               <path d="M36 114 L33 124 M52 114 L55 124" stroke="#E17055" stroke-width="3" stroke-linecap="round"/>
             </g>
-            <!-- 하트 -->
             <path d="M120 42 C120 35, 110 35, 110 43 C110 50, 120 56, 120 56 C120 56, 130 50, 130 43 C130 35, 120 35, 120 42 Z" fill="#FF5252"/>
           </svg>
         </div>
@@ -798,17 +863,17 @@
         <div class="shortcut-card" onclick="navigateTo('about')">
           <div class="shortcut-icon">📖</div>
           <h3>모란앵무 백과</h3>
-          <p>원산지, 평균 수명, 러브버드 유래와 주의사항을 확인하세요.</p>
+          <p>보탕잉꼬에서 유래한 이름, 성격과 '모라노사우루스'의 반전 매력까지 알아보세요.</p>
         </div>
         <div class="shortcut-card" onclick="navigateTo('morphs')">
           <div class="shortcut-icon">🎨</div>
           <h3>종류 및 색상 도감</h3>
-          <p>체리, 블루, 루티노, 바이올렛 등 다양한 모프를 비교해보세요.</p>
+          <p>피치페이스, 블루, 루티노, 바이올렛 등 다양한 모프를 비교해보세요.</p>
         </div>
         <div class="shortcut-card" onclick="navigateTo('care')">
           <div class="shortcut-icon">🏠</div>
-          <h3>키우는 법 가이드</h3>
-          <p>새장 환경, 먹이 급여법, 핸들링과 금지 음식 표를 정리했습니다.</p>
+          <h3>심화 사육 & 응급 가이드</h3>
+          <p>600날림장 환경, 펠렛·알곡 관리, 알막힘·탈장 응급 대처법을 정리했습니다.</p>
         </div>
         <div class="shortcut-card" onclick="navigateTo('community')">
           <div class="shortcut-icon">💬</div>
@@ -821,45 +886,102 @@
       <div class="tmi-box">
         <span class="tmi-badge">💡 오늘의 앵무 TMI</span>
         <div id="tmiText" class="tmi-content">
-          모란앵무는 영어권에서 '러브버드(Lovebird)'라고 불리며, 한 번 짝을 맺으면 평생 깊은 애정을 나눕니다!
+          '모란앵무'라는 이름은 단추를 뜻하는 일본어 '보탕(ボタン)'을 모란꽃(牡丹)으로 오해해 독음하면서 유래되었습니다!
         </div>
         <button class="btn-primary" onclick="showRandomTMI()">다른 TMI 보기 🔄</button>
       </div>
     </section>
 
-    <!-- ③ [모란앵무란?] 화면 -->
+    <!-- ③ [모란앵무란?] 화면 (원고 1 ~ 2-3 반영) -->
     <section id="about" class="page-section">
-      <h2 class="section-title">모란앵무란?</h2>
-      <p class="section-desc">모란앵무의 기본 생태 정보부터 매력적인 성격, 그리고 반려 시 꼭 알아야 할 주의사항입니다.</p>
+      <h2 class="section-title">모란앵무란? (Agapornis)</h2>
+      <p class="section-desc">이름의 유래부터 러브버드라 불리는 이유, 성격, 공격성, 생애주기까지 깊이 있게 알아봅니다.</p>
 
-      <div class="info-grid">
-        <div class="info-card">
-          <h3>🌍 기본 정보</h3>
-          <ul class="info-list">
-            <li><strong>원산지</strong> 아프리카 대륙 및 마다가스카르</li>
-            <li><strong>평균 수명</strong> 약 10~15년 (관리에 따라 15년 이상)</li>
-            <li><strong>크기/체중</strong> 몸길이 약 13~17cm, 체중 40~60g의 소형 앵무</li>
-            <li><strong>울음소리</strong> 맑고 높으며 날카로운 고음의 지저귐</li>
-          </ul>
+      <div class="encyc-stack">
+        <!-- 1. 이름의 유래 -->
+        <div class="encyc-card">
+          <h3>🌸 1. 이름의 유래</h3>
+          <p>
+            '모란'이라는 명칭은 일본어로 눈테종 모란앵무를 <strong>보탕잉꼬(ボタンインコ)</strong>라고 부르던 것에서 유래했습니다. 여기서 '보탕'은 <strong>단추(Button)</strong>를 뜻하며, 눈테종의 동그랗고 하얀 눈테두리가 마치 단추처럼 생겼다고 해서 붙여진 이름입니다.
+          </p>
+          <p>
+            초기 눈테종이 일본을 거쳐 국내에 보급될 때, '보탕'을 일본어 발음이 같은 <strong>모란꽃(牡丹)</strong>으로 오해하여 한국식 한자음인 '모란'을 종명으로 정착시켰습니다. 일본에서는 비눈테종을 보탕이라 부르지 않지만, 한국에서는 <em>Agapornis</em>속 전체를 통칭해 모란앵무라고 부르게 되었습니다.
+          </p>
+          <div class="highlight-note">
+            💡 <strong>명칭 학술 의견:</strong> 영명(Lovebird)과 일명(러브버드/보탕잉꼬)의 구분을 반영해, 종 전체를 아우를 때는 <strong>러브버드</strong>로 부르는 것이 더 합리적이라는 견해도 존재합니다.
+          </div>
         </div>
 
-        <div class="info-card">
-          <h3>💕 성격 및 습성</h3>
-          <ul class="info-list">
-            <li><strong>별명 유래</strong> 짝과 항상 붙어 털을 골라주는 모습에서 유래한 '러브버드(Lovebird)'</li>
-            <li><strong>애착 형성</strong> 짝이나 주인에게 매우 강한 애착과 독점욕을 보임</li>
-            <li><strong>성격 특징</strong> 호기심이 왕성하고 활동적이며 장난기를 좋아함</li>
-            <li><strong>둥지 습성</strong> 종이나 나무껍질을 길게 찢어 깃털 사이에 꽂아 나르는 습성이 있음</li>
-          </ul>
+        <!-- 1-2. 러브버드인 이유 -->
+        <div class="encyc-card">
+          <h3>💕 1-2. '러브버드(Lovebird)'라 불리는 이유</h3>
+          <p>
+            영명 <strong>러브버드</strong>는 암수 사이가 워낙 다정해 항상 몸을 맞대고 앉아 서로의 깃털을 골라주는 모습에서 유래했습니다. 함께 자란 남매끼리도 딱 붙어 무리를 이루며, 동성 간 유대 행동이 관찰될 정도로 애정 표현이 풍부합니다. 서양에서는 깨가 쏟아지는 다정한 커플이나 부부를 빗대어 '러브버드'라고 부르기도 합니다.
+          </p>
+          <p>
+            또한 번식 욕구와 짝짓기 본능이 매우 왕성한 편입니다. 번식 목적이 아니어도 길게(짧게는 3분, 길게는 7~10분 가까이) 교미 행동을 보이기도 하며, 수컷은 부드러운 휴지·담요·횃대 등에 몸을 비비는 구애·자위 행동을 자주 보입니다. 암컷 역시 발정기에는 날개를 펼치며 적극적으로 신호를 보내며, 단독 사육 시에도 무정란을 연달아 산란해 체력이 소진되는 경우가 있어 관리가 필요합니다.
+          </p>
+          <p>
+            이러한 강한 애착 성향 덕분에 어릴 때부터 사람의 손에서 정성껏 길러지면 <strong>보호자를 부모이자 배우자로 인식</strong>하여 깊은 유대감을 형성합니다. 한 번 짝을 맺으면 평생 함께하며, 짝을 잃으면 깊은 슬픔을 보이기도 합니다.
+          </p>
         </div>
 
-        <div class="info-card caution-card">
-          <h3>⚠️ 기본 주의사항</h3>
-          <ul class="info-list">
-            <li><strong>외로움 관리</strong> 단독 사육 시 주인이 충분한 교감 시간을 갖지 못하면 극심한 외로움을 느낌</li>
-            <li><strong>자해 예방</strong> 스트레스나 지루함이 누적되면 자기 깃털을 뽑는 '자해(털 뽑기)' 행동이 나타날 수 있음</li>
-            <li><strong>질투심 주의</strong> 유대감이 깊은 보호자 외의 다른 새나 사람에게 공격성을 보일 수 있음</li>
-          </ul>
+        <!-- 2-1. 성격 -->
+        <div class="encyc-card">
+          <h3>🦜 2-1. 성격과 행동 특징</h3>
+          <p>
+            매우 활발하고 호기심이 많아 부리로 주변 사물을 탐색하는 것을 좋아합니다. 성별에 따른 성향 차이도 뚜렷한 편인데, <strong>암컷은 대담하고 자기주장이 강하며 입질이 잦은 편</strong>인 반면, <strong>수컷은 상대적으로 유순하고 겁이 많으며 덜 무는 경향</strong>이 있습니다.
+          </p>
+          <p>
+            주인과 깊은 유대가 형성되면 소위 <strong>"껌딱지"</strong>처럼 몸에 붙어 떨어지지 않으려 하며, 2마리 이상 함께 지낼 때는 끊임없이 수다를 떱니다. 혼자 있을 때도 기분이 편안하면 눈을 게슴츠레 감고 꿍얼거리듯 중얼거리며, 심지어 잠들기 직전이나 자면서도 작은 소리를 내곤 합니다.
+          </p>
+          <div class="highlight-note">
+            🗣️ <strong>언어 모방 능력:</strong> 사람의 말을 따라 하는 능력은 거의 없어 기껏해야 한두 단어를 불분명하게 흉내 내는 정도입니다. 말을 잘 하는 앵무새를 원한다면 적합하지 않으며, 그나마 암컷이 수컷보다 단어를 조금 더 잘 따라 하는 편입니다.
+          </div>
+        </div>
+
+        <!-- 2-2. 공격성 -->
+        <div class="encyc-card">
+          <h3>🦖 2-2. 공격성과 영역 본능 ('모라노사우루스')</h3>
+          <p>
+            러브버드는 <strong>자신이 좋아하는 대상에게만 러브버드</strong>입니다. 같은 종이 아니면 매우 배타적이고 공격적이며, 같은 종 내에서도 색상(모프)이나 성격이 맞지 않으면 배척하는 까탈스러운 면이 있습니다.
+          </p>
+          <p>
+            특히 자신보다 작은 조류에게 매우 공격적이어서 새장을 탈출해 다른 새의 발이나 부리를 심하게 다치게 하는 사고가 잦습니다. 이 때문에 애조인 커뮤니티에서는 <strong>'모라노사우루스'</strong>라는 별명으로 불리기도 합니다.
+          </p>
+          <div class="danger-note">
+            ⚠️ <strong>합사 및 입질 주의:</strong> 다른 종의 새와는 절대 합사하지 말고 방조 시간에도 마주치지 않게 분리해야 합니다. 또한 <strong>사춘기(새춘기), 털갈이 시기, 번식기</strong>에는 보호자의 손길에도 예민하게 반응해 강하게 물 수 있습니다. 일반적으로 눈테종이 피치페이스(비눈테종)보다 입질이 강한 편입니다.
+          </div>
+        </div>
+
+        <!-- 2-3. 수명 -->
+        <div class="encyc-card">
+          <h3>⏳ 2-3. 평균 수명과 생애주기</h3>
+          <p>
+            해외 백과사전 기준 모란앵무의 수명은 <strong>5~18년</strong>이며, 건강하게 관리하면 14~18세까지도 장수합니다. 국내에서는 과거 근친교배의 영향으로 평균 10세 전후로 무지개다리를 건너는 경우가 많지만, 최근에는 영양과 환경 관리가 개선되면서 13세 이상 장수하는 개체도 늘고 있습니다. 일반적으로 암컷(산란 부담)보다 <strong>수컷이 더 오래 살며</strong>, 야생 원종에 가까운 색상일수록 유전적으로 튼튼한 편입니다.
+          </p>
+          <div class="life-stage-grid">
+            <div class="life-stage-item">
+              <div class="age">0 ~ 1세</div>
+              <div class="stage-name">새춘기 (유조기)</div>
+              <div class="stage-desc">호기심이 폭발하고 입질과 영역 본능이 형성되는 시기</div>
+            </div>
+            <div class="life-stage-item">
+              <div class="age">1 ~ 5세</div>
+              <div class="stage-name">청년기</div>
+              <div class="stage-desc">가장 활동적이고 건강하며 번식 욕구가 왕성한 시기</div>
+            </div>
+            <div class="life-stage-item">
+              <div class="age">6 ~ 8세</div>
+              <div class="stage-name">중년기</div>
+              <div class="stage-desc">성격이 차분해지나 정기적인 건강 검진이 필요한 시기</div>
+            </div>
+            <div class="life-stage-item">
+              <div class="age">9세 이상</div>
+              <div class="stage-name">노년기 (사람 60대~)</div>
+              <div class="stage-desc">체온 유지와 관절·영양 관리에 각별한 보살핌이 필요한 어르신조</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -880,43 +1002,180 @@
       <div id="morphGrid" class="morph-grid"></div>
     </section>
 
-    <!-- ⑤ [키우는 법] 화면 -->
+    <!-- ⑤ [키우는 법] 화면 (원고 2-4 ~ 2-10 완전 반영) -->
     <section id="care" class="page-section">
-      <h2 class="section-title">키우는 법 가이드</h2>
-      <p class="section-desc">질문을 클릭하면 상세 사육 답변이 펼쳐집니다. 아래 위험 음식 표도 꼭 확인하세요.</p>
+      <h2 class="section-title">심화 사육 및 응급 처치 가이드</h2>
+      <p class="section-desc">새장 환경부터 먹이·물 위생, 알막힘·탈장 응급 대처법까지 항목을 클릭해 자세히 확인하세요.</p>
 
-      <div class="accordion">
-        <div class="accordion-item open">
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterCare('all', this)">전체보기 (9)</button>
+        <button class="filter-btn" onclick="filterCare('cage', this)">🏠 새장·장난감 (2-4~2-8)</button>
+        <button class="filter-btn" onclick="filterCare('food', this)">🌾 먹이·물 관리 (2-9)</button>
+        <button class="filter-btn" onclick="filterCare('health', this)">🚨 알막힘·응급 (2-10)</button>
+      </div>
+
+      <div class="accordion" id="careAccordion">
+        <!-- 2-4 세장의 크기 -->
+        <div class="accordion-item open" data-cat="cage">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span>Q1. 어떤 새장과 장난감이 필요한가요?</span>
+            <span><span class="q-badge">2-4 새장 크기</span>어떤 새장을 선택해야 하나요? (가로 비행 & 600날림장)</span>
             <span class="arrow">▼</span>
           </button>
           <div class="accordion-body">
-            <p>활동량이 많으므로 최소 가로 45cm × 세로 45cm × 높이 50cm 이상의 넉넉한 새장을 권장합니다. 부리로 갉고 노는 것을 좋아하므로 천연 나무 횃대, 종이 포리징(먹이 찾기) 장난감, 밧줄 그네 등을 주기적으로 교체해 주면 스트레스와 털 뽑기 예방에 큰 도움이 됩니다.</p>
+            <p>
+              모란앵무에게 '너무 큰 새장'이란 없습니다. 크면 클수록 좋습니다. 특히 앵무새는 수직이 아닌 <strong>수평(가로) 방향으로 비행</strong>하므로, 바닥이 좁고 높이만 높은 새장은 실제로는 작은 새장이나 다름없습니다.
+            </p>
+            <ul>
+              <li><strong>해외 권장 최소 규격 (1쌍 기준):</strong> 가로 80cm × 세로 50cm × 높이 50cm</li>
+              <li><strong>국내 권장 최소 규격 (1~2마리):</strong> 가로 60cm 이상의 <strong>'600 날림장'</strong> (가성비가 좋고 새들이 선호하는 상단 활동 공간이 넓습니다)</li>
+              <li>보호자가 외출해 집에 새만 있는 시간이 길다면 가능한 한 가장 넓은 공간을 마련해 주세요.</li>
+            </ul>
           </div>
         </div>
 
-        <div class="accordion-item">
+        <!-- 2-5 세장의 위치 -->
+        <div class="accordion-item" data-cat="cage">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span>Q2. 먹이는 무엇을 주어야 하나요? (알곡, 펠렛, 과일/채소)</span>
+            <span><span class="q-badge">2-5 새장 위치</span>적정 온도와 햇빛(UVB)은 어떻게 맞춰주나요?</span>
             <span class="arrow">▼</span>
           </button>
           <div class="accordion-body">
-            <p>영양 균형이 잡힌 <strong>펠렛(사료)</strong>을 주식(약 60~70%)으로 급여하고, 기장·카나리아시드·귀리 등이 섞인 <strong>알곡 혼합 모이</strong>를 보조로 제공합니다. 여기에 신선한 청경채, 브로콜리, 당근, 사과(씨 제거) 등을 주 2~3회 소량 간식으로 급여하면 좋습니다.</p>
+            <p>
+              햇빛이 잘 들고 외풍이 없는 실내에 두어야 하며, 생존 가능 온도는 <strong>18~32℃</strong>, 가장 이상적인 활동 온도는 <strong>24~26℃</strong>입니다.
+            </p>
+            <ul>
+              <li><strong>베란다 사육 주의:</strong> 국내 사육 환경에서는 1~2마리만 키우는 경우가 많아 야생처럼 무리 지어 체온을 나누기 어렵습니다. 겨울철 난방이 안 되는 베란다는 저체온 폐사 위험이 크므로 실내에서 보온해 주세요.</li>
+              <li><strong>비타민 D 합성 (UVB):</strong> 햇빛을 직접 쬐기 어려운 환경이라면 <strong>버드램프</strong> 또는 약한 출력의 파충류용 UVB 램프를 새장으로부터 약 30cm 거리에서 <strong>주 1회 이상, 최소 20분 이상</strong> 쬐어주어야 합니다.</li>
+            </ul>
           </div>
         </div>
 
-        <div class="accordion-item">
+        <!-- 2-6 세장의 관리 -->
+        <div class="accordion-item" data-cat="cage">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span>Q3. 주인과 친해지려면(핸들링) 어떻게 해야 하나요?</span>
+            <span><span class="q-badge">2-6 새장 관리</span>새장은 반영구적인가요? 도금 새장 vs 도색 새장</span>
             <span class="arrow">▼</span>
           </button>
           <div class="accordion-body">
-            <p>입양 첫 일주일은 새장 주변에서 조용히 이름을 불러주며 환경에 적응할 시간을 주세요. 이후 손바닥 위에 좋아하는 간식(조 이삭 등)을 올려 스스로 다가오게 유도합니다. 위에서 갑자기 손으로 움켜쥐는 행동은 천적으로 인식해 공포심을 유발하므로 피해야 합니다.</p>
+            <p>
+              금속 새장은 영구 제품이 아닌 <strong>소모품</strong>입니다. 모란앵무는 이동할 때 부리로 철망을 잡고 오르내리기 때문에 표면 코팅이 벗겨지면 내부의 철·아연 등 <strong>중금속에 중독</strong>될 위험이 있습니다.
+            </p>
+            <ul>
+              <li><strong>구매 팁:</strong> 부식이 빠른 일반 도금 새장보다 <strong>안전한 페인트로 분체 도색된 새장</strong>이 더 안전합니다.</li>
+              <li><strong>세척 팁:</strong> 배설물을 자주 닦아주고 물기가 오래 남지 않게 건조하세요. 도금 새장에 세제나 식초를 사용하면 도금이 더 빨리 벗겨지므로 물과 솔로만 세척하는 것이 좋습니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 2-7 탈출 방지 -->
+        <div class="accordion-item" data-cat="cage">
+          <button class="accordion-header" onclick="toggleAccordion(this)">
+            <span><span class="q-badge">2-7 탈출 방지</span>새장 문을 스스로 열고 탈출할 수도 있나요?</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-body">
+            <p>
+              모란앵무는 지능이 높고 부리 힘이 강해 보호자가 문 여는 모습을 유심히 관찰했다가 문을 밀어 올리고 탈출하는 경우가 매우 흔합니다. 먹이를 주려고 문을 연 찰나에 빠져나가기도 합니다.
+            </p>
+            <ul>
+              <li><strong>사고 위험:</strong> 문틈에 목이 끼는 사고, 탈출 후 다른 새를 공격하는 사고, 열린 창문 밖으로 날아가 실종되는 사고로 이어질 수 있습니다.</li>
+              <li><strong>해결책:</strong> 이중 잠금장치가 있는 새장을 쓰거나, 문고리에 <strong>클립·카라비너·철사</strong>를 걸어두면 열리지 않는다는 것을 인지하고 탈출 시도를 포기합니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 2-8 장난감과 횃대·포치 -->
+        <div class="accordion-item" data-cat="cage">
+          <button class="accordion-header" onclick="toggleAccordion(this)">
+            <span><span class="q-badge">2-8 장난감</span>장난감, 횃대, 수면 포치는 어떻게 구성하나요?</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-body">
+            <p>
+              지능이 높은 만큼 지루함을 느끼면 털 뽑기(자해)로 이어질 수 있어 풍부한 놀거리가 필수입니다.
+            </p>
+            <ul>
+              <li><strong>장난감:</strong> 거울, 종이·골판지·신문지(길게 찢어 깃털에 꽂는 본능 충족), 나무 블록, 수세미 등을 넣어주세요. 고양이 스크래쳐용 면·마 밧줄을 물에 삶아 매듭을 지어주면 훌륭한 수제 장난감이 됩니다.</li>
+              <li><strong>횃대:</strong> 기본 일자형 횃대나 미끄러운 플라스틱 횃대 대신, 굵기가 다른 <strong>천연 나무 횃대나 로프 횃대</strong> 여러 개를 높낮이를 다르게 배치해 발 운동을 유도하세요.</li>
+              <li><strong>수면 포치:</strong> 야생에서 나무 구멍에 숨어 자는 습성이 있어 텐트형·삼각형 포치를 걸어주면 안정감을 느끼고 그 안에서 잠을 잡니다. (수면양말 등으로 직접 제작도 가능)</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 2-9-1 & 2-9-3 펠렛과 전체 식단 -->
+        <div class="accordion-item" data-cat="food">
+          <button class="accordion-header" onclick="toggleAccordion(this)">
+            <span><span class="q-badge">2-9 먹이(펠렛)</span>주식 펠렛 급여 비율과 고르는 기준은 무엇인가요?</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-body">
+            <p>
+              알곡만 급여하면 비만이나 비타민 A 결핍으로 인한 깃털 이상이 생기기 쉽습니다. 전체 식사량의 <strong>50~80%는 영양 균형이 맞춰진 펠렛(사료)</strong>으로 구성하고, 나머지를 알곡과 신선한 채소·과일로 보충하는 것이 이상적입니다.
+            </p>
+            <ul>
+              <li><strong>생후 1년 미만 유조:</strong> 깃털 성장을 돕기 위해 단백질 비율이 높은 펠렛을 권장합니다.</li>
+              <li><strong>급여 팁:</strong> 알곡과 한 그릇에 섞어 주면 알곡만 골라 먹고 껍질을 날리면서 펠렛까지 버려지므로 <strong>반드시 별도의 그릇</strong>에 급여하세요. 샘플을 여러 종류 급여해 기호도가 높은 제품을 찾는 것이 좋습니다.</li>
+              <li>단, 펠렛 100% 단독 급여는 부리 사용 즐거움을 줄이고 일부 제품의 과도한 지용성 비타민 축적 우려가 있어 부식과 병행하는 것을 권장합니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 2-9-4 알곡 세척과 껍질 관리 -->
+        <div class="accordion-item" data-cat="food">
+          <button class="accordion-header" onclick="toggleAccordion(this)">
+            <span><span class="q-badge">2-9 먹이(알곡)</span>알곡의 잔류농약 세척, 발아 급여, 껍질 제거 팁</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-body">
+            <p>
+              시중 알곡은 껍질을 까먹는 즐거움이 있어 기호도가 높지만, <strong>잔류농약과 곰팡이</strong> 관리가 수명을 좌우합니다. 세척하지 않은 알곡의 농약은 간수치 상승, 복수, 간경화의 주원인이 됩니다.
+            </p>
+            <ul>
+              <li><strong>세척 및 살균:</strong> 감마선 멸균 모이라도 세균만 제거될 뿐 농약은 남아있을 수 있으므로, 물과 식초로 깨끗이 헹군 뒤 햇볕에 바짝 말리거나 프라이팬에 살짝 볶아 식혀 급여하면 안전합니다.</li>
+              <li><strong>신선도 확인 & 발아 급여:</strong> 물에 불려 50% 이상 싹이 트면 신선한 알곡입니다. 하루이틀 싹을 틔워(발아 알곡) 급여하면 영양소가 극대화되지만, 젖은 상태에서는 쉽게 부패하므로 새장에 오래 두지 마세요.</li>
+              <li><strong>매일 껍질 불어주기:</strong> 빈 껍데기가 그릇 위에 쌓이면 모이가 가득 찬 것처럼 보여 <strong>아사(굶어 죽음)</strong>하는 사고가 발생합니다. 매일 입으로 불어 껍질을 제거해 주세요.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 2-9-2 물 관리 -->
+        <div class="accordion-item" data-cat="food">
+          <button class="accordion-header" onclick="toggleAccordion(this)">
+            <span><span class="q-badge">2-9 물 관리</span>물 교체 주기와 세균 번식 억제 팁</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-body">
+            <p>
+              모란앵무는 물그릇에서 목욕을 하거나 부리에 묻은 모이를 물에 적셔 먹기 때문에 구강 박테리아와 음식물로 물이 금방 오염됩니다. <strong>최소 하루 1회 이상</strong> 새 물로 갈아주고, 영양제를 탄 물은 반나절 이상 방치하지 마세요.
+            </p>
+            <ul>
+              <li><strong>대롱형 급수기:</strong> 오염을 줄여주지만 내부에 물때가 끼므로 매일 전용 솔로 세척해야 합니다.</li>
+              <li><strong>구리 살균 활용:</strong> 부득이하게 자주 갈아주기 어려운 상황에서는 놋그릇을 쓰거나 급수기 안에 깨끗이 세척한 <strong>황동 조각(콘브라스)이나 구 10원권 동전</strong>을 넣어두면 구리 이온의 살균 효과로 물때와 세균 번식을 억제하는 데 도움이 됩니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 2-10 알막힘과 탈장 응급처치 -->
+        <div class="accordion-item" data-cat="health">
+          <button class="accordion-header" onclick="toggleAccordion(this)">
+            <span><span class="q-badge emergency">2-10 초응급</span>암컷 알막힘 및 탈장 증상과 응급 대처법 (24시간 골든타임)</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="accordion-body">
+            <p>
+              <strong>알막힘</strong>은 방치할 경우 <strong>24시간 이내에 사망</strong>할 수 있는 초응급 상황입니다. 아래 증상이 보이면 즉시 조류 전문 동물병원으로 이동해야 합니다.
+            </p>
+            <ul>
+              <li><strong>주요 증상:</strong> 힘없이 구석에 웅크려 횃대에 오르지 못함, 가쁜 호흡, 탈진, 배변이 끊기거나 벌어진 항문에 알껍데기가 비침, 산란관 안쪽 압박으로 인한 복수 또는 검붉은 혈변.</li>
+              <li><strong>응급 조치 & 주의:</strong> 이동 전 전해질 보충(이온음료 소량)을 돕고 따뜻하게 유지하세요. <strong>비숙련자가 억지로 손이나 오일로 알을 밀어내다 뱃속에서 알이 깨지면 치명적</strong>이므로 반드시 응급 수술이 가능한 수의사에게 맡겨야 합니다.</li>
+              <li><strong>예방:</strong> 평소 <strong>오징어뼈(갑오징어 뼈)</strong>나 액상 칼슘제를 상시 급여해 난각 형성을 돕습니다.</li>
+              <li><strong>탈장(장 돌출) 발생 시:</strong> 노산 등으로 알과 함께 장이 항문 밖으로 빠져나온 경우 절대 맨손으로 밀어 넣지 마세요. 숨구멍을 뚫은 깨끗한 밀폐용기(락앤락 등) 바닥에 젖은 키친타월을 깔아 장이 마르지 않게 하고 <strong>30℃ 이상 보온</strong>한 채 즉시 수술 가능한 병원으로 이송해야 합니다.</li>
+            </ul>
           </div>
         </div>
       </div>
 
+      <!-- 먹으면 안 되는 음식 체크리스트 -->
       <div class="danger-table-wrap">
         <h3>🚫 먹으면 안 되는 음식 체크리스트 (위험 음식 경고 표)</h3>
         <table class="danger-table">
@@ -958,13 +1217,12 @@
       </div>
     </section>
 
-    <!-- ⑥ [소통 라운지] 화면 (새로 추가된 커뮤니티 기능) -->
+    <!-- ⑥ [소통 라운지] 화면 -->
     <section id="community" class="page-section">
       <h2 class="section-title">💬 집사 소통 라운지</h2>
       <p class="section-desc">모란앵무 반려인들과 사육 팁을 나누고, 귀여운 반려조 일상을 공유해보세요.</p>
 
       <div class="community-layout">
-        <!-- 글쓰기 폼 -->
         <div class="post-form-card">
           <h3>✍️ 새 글 남기기</h3>
           <form onsubmit="addPost(event)">
@@ -988,7 +1246,6 @@
           </form>
         </div>
 
-        <!-- 게시글 목록 -->
         <div>
           <div class="feed-controls">
             <div class="filter-bar" style="margin-bottom: 0;">
@@ -1036,12 +1293,12 @@
 
     /* 2. 오늘의 앵무 TMI 랜덤 기능 */
     const tmiList = [
-      "모란앵무는 영어권에서 '러브버드(Lovebird)'라고 불리며, 한 번 짝을 맺으면 평생 깊은 애정을 나눕니다!",
-      "모란앵무 암컷은 둥지를 짓기 위해 종이를 길게 찢어 자신의 허리 깃털 사이에 꽂아 나르는 귀여운 습성이 있습니다.",
-      "모란앵무는 다리 힘이 매우 강해서 새장 천장에 박쥐처럼 거꾸로 매달려 자거나 노는 모습을 자주 볼 수 있습니다.",
-      "화나거나 흥분하면 머리 깃털을 부풀리고 부리를 딱딱 부딪히는 소리를 내며 경고 신호를 보냅니다.",
-      "체구는 약 15cm로 작지만, 본인을 대형 앵무새라고 생각할 만큼 당차고 호기심이 넘치는 성격을 가졌습니다.",
-      "모란앵무는 하루 중 가장 기분이 좋을 때 부리를 사각사각 갈면서 눈을 가늘게 뜨고 졸곤 합니다."
+      "'모란앵무'라는 이름은 단추를 뜻하는 일본어 '보탕(ボタン)'을 모란꽃(牡丹)으로 오해해 독음하면서 유래되었습니다!",
+      "모란앵무는 다른 종의 새에게 매우 공격적이어서 애조인들 사이에서 '모라노사우루스'라는 별명으로 불리기도 합니다.",
+      "암컷 모란앵무는 둥지를 짓기 위해 종이나 골판지를 길게 찢어 허리 깃털 사이에 꽂아 나르는 습성이 있습니다.",
+      "앵무새는 세로가 아닌 가로로 비행하기 때문에 1~2마리 기준 가로 60cm 이상의 '600 날림장'이 권장됩니다.",
+      "알곡 그릇에 빈 껍데기만 쌓이면 모이가 가득 찬 것처럼 보여 아사할 수 있으므로 매일 껍질을 불어 제거해야 합니다.",
+      "언어 모방 능력은 거의 없어 한두 단어를 불분명하게 따라 하는 수준이지만, 기분이 좋으면 꿍얼거리듯 수다를 떱니다."
     ];
 
     let lastTmiIndex = 0;
@@ -1054,7 +1311,7 @@
       document.getElementById('tmiText').textContent = tmiList[nextIndex];
     }
 
-    /* 3. 종류 및 색상 데이터 & SVG 생성기 */
+    /* 3. 종류 및 색상 데이터 */
     function createBirdSVG(bodyColor, faceColor, wingColor, beakColor = "#FFEAA7") {
       return `
         <svg width="130" height="130" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1076,9 +1333,9 @@
         category: 'cherry',
         tag: '체리(피치페이스)',
         name: '노멀 그린 피치페이스',
-        summary: '선명한 연두색 몸통에 복숭아빛 얼굴을 가진 가장 대표적인 모란앵무입니다.',
-        detail: '야생 원종에 가장 가까운 색상을 지닌 모란앵무로, 이마에서 뺨까지 이어지는 붉은 살구색과 진초록빛 날개의 대비가 매우 아름답습니다.',
-        feature: '특징: 이마는 진한 다홍색, 가슴은 부드러운 피치색, 꼬리 끝에는 푸른빛이 감돕니다.',
+        summary: '선명한 연두색 몸통에 복숭아빛 얼굴을 가진 야생 원종에 가까운 모란앵무입니다.',
+        detail: '유전적으로 가장 튼튼하고 장수하는 편에 속하는 기본 모프로, 이마에서 뺨까지 이어지는 붉은 살구색과 진초록빛 날개의 대비가 아름답습니다.',
+        feature: '특징: 비눈테종으로 눈테종에 비해 입질이 다소 순한 편이며 꼬리 끝에 푸른빛이 감돕니다.',
         svg: createBirdSVG('#55B870', '#FF7675', '#3D9956')
       },
       {
@@ -1116,8 +1373,8 @@
         category: 'cherry',
         tag: '체리(피치페이스)',
         name: '골든체리 (오스트레일리안 시나몬)',
-        summary: '따뜻한 연두빛과 부드러운 파스텔 피치 얼굴을 가진 온화한 색감의 모프입니다.',
-        detail: '일반 노멀 그린보다 검은 멜라닌 색소가 옅어 전체적으로 부드러운 라임빛과 연갈색 날개 끝을 보여줍니다.',
+        summary: '따뜻한 라임빛 몸통과 부드러운 파스텔 피치 얼굴을 가진 온화한 색감의 모프입니다.',
+        detail: '일반 노멀 그린보다 검은 멜라닌 색소가 옅어 전체적으로 부드러운 연두빛과 연갈색 날개 끝을 보여줍니다.',
         feature: '특징: 온순하고 포근한 파스텔 톤 덕분에 초보 집사들에게도 인기가 높습니다.',
         svg: createBirdSVG('#9BE564', '#FF9A8B', '#7DC946')
       }
@@ -1145,7 +1402,6 @@
       renderMorphs(category);
     }
 
-    /* 모달 열기/닫기 */
     function openMorphModal(id) {
       const item = morphData.find(m => m.id === id);
       if (!item) return;
@@ -1165,13 +1421,26 @@
       if (e.target.id === 'morphModal') closeModal();
     }
 
-    /* 4. 키우는 법 아코디언 */
+    /* 4. 키우는 법 아코디언 & 카테고리 필터 */
     function toggleAccordion(headerBtn) {
       const item = headerBtn.parentElement;
       item.classList.toggle('open');
     }
 
-    /* 5. 소통 라운지 (게시글 + 댓글 + 좋아요, localStorage 저장) */
+    function filterCare(cat, btn) {
+      document.querySelectorAll('#care .filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('#careAccordion .accordion-item').forEach(item => {
+        if (cat === 'all' || item.dataset.cat === cat) {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+    }
+
+    /* 5. 소통 라운지 */
     const defaultPosts = [
       {
         id: 101,
